@@ -87,7 +87,6 @@
       "https://www.facebook.com/people/QENTINA-Louviers/61574375634107/"
     ],
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "12:00", "closes": "14:30" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "19:00", "closes": "22:30" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "19:00", "closes": "23:00" }
     ],
@@ -122,7 +121,7 @@
         "name": "Quels sont les horaires de QENTINA à Louviers ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "QENTINA est ouvert du mardi au vendredi midi, de 12h00 à 14h30, et du mardi au samedi soir, de 19h00 à 22h30 (jusqu'à 23h00 le vendredi et le samedi). Le restaurant est fermé le dimanche, le lundi et le samedi midi."
+          "text": "En ce moment, QENTINA est ouvert uniquement le soir, du mardi au samedi, de 19h00 à 22h30 (jusqu'à 23h00 le vendredi et le samedi). Le restaurant est fermé le dimanche et le lundi."
         }
       },
       {
@@ -598,7 +597,7 @@
   font-weight:500;
   letter-spacing:0.02em;
   position:relative;
-  z-index:100;
+  z-index:3;
 ">
   ❤️ &nbsp;Nous traversons une période particulière en famille. QENTINA est ouvert <strong>uniquement le soir</strong> (mardi → samedi), le temps de compléter notre équipe. À très vite&nbsp;! 🔥
 </div>
@@ -957,7 +956,7 @@
       <div class="faq__list reveal">
         <details class="faq__item">
           <summary><h3>Quels sont les horaires de QENTINA à Louviers&nbsp;?</h3></summary>
-          <p>QENTINA est ouvert du mardi au vendredi midi, de 12h00 à 14h30, et du mardi au samedi soir, de 19h00 à 22h30 (jusqu'à 23h00 le vendredi et le samedi). Le restaurant est fermé le dimanche, le lundi et le samedi midi.</p>
+          <p>En ce moment, QENTINA est ouvert uniquement le soir, du mardi au samedi, de 19h00 à 22h30 (jusqu'à 23h00 le vendredi et le samedi). Le restaurant est fermé le dimanche et le lundi.</p>
         </details>
         <details class="faq__item">
           <summary><h3>Comment réserver une table chez QENTINA&nbsp;?</h3></summary>
@@ -1003,7 +1002,7 @@
         </div>
         <div class="info reveal" style="--d:.06s">
           <h3>Horaires</h3>
-          <p>Mar – Ven : 12h00 – 14h30<br />Mar – Sam : 19h00 – 22h30<br />Ven &amp; Sam soir jusqu'à 23h00<br /><span class="info__closed">Fermé dimanche, lundi et le samedi midi</span></p>
+          <p>Mar – Jeu : 19h00 – 22h30<br />Ven &amp; Sam : 19h00 – 23h00<br /><span class="info__closed">Ouvert uniquement le soir en ce moment<br />Fermé dimanche et lundi</span></p>
         </div>
         <div class="info reveal" style="--d:.12s">
           <h3>Téléphone</h3>
@@ -1076,7 +1075,7 @@
               <label for="r-time" class="label--static">Heure d'arrivée</label>
             </div>
           </div>
-          <p class="form-note" id="hoursNote">Midi 12h00–14h30 (mardi → vendredi) · Soir 19h00–22h30, jusqu'à 23h ven.&nbsp;&amp;&nbsp;sam. Fermé dimanche, lundi et le samedi midi.</p>
+          <p class="form-note" id="hoursNote">En ce moment, uniquement le soir · 19h00–22h30, jusqu'à 23h ven.&nbsp;&amp;&nbsp;sam. Fermé dimanche et lundi.</p>
           <div class="call-box" id="callBox" hidden>
             <p class="call-box__text" id="callBoxText">Il reste parfois une table&nbsp;: contactez-nous, on regarde tout de suite.</p>
             <div class="call-box__actions">
@@ -1192,49 +1191,53 @@
   <script src="intro.js" defer></script>
 
   <!-- ═══ POP-UP TEMPORAIRE — LIVRAISON BIENTÔT ═══ -->
-  <div id="popup-livraison" role="dialog" aria-modal="true" aria-labelledby="pl-titre" hidden>
+  <div id="popup-livraison" role="region" aria-labelledby="pl-titre" hidden>
     <div class="pl-carte">
       <button type="button" class="pl-fermer" aria-label="Fermer">&times;</button>
       <img src="livraison.svg" alt="" width="120" height="84" class="pl-picto" />
       <p class="pl-sur">Nouveau · Très bientôt</p>
       <h2 id="pl-titre">QENTINA vous livre chez&nbsp;vous, le&nbsp;soir</h2>
-      <p class="pl-txt">Nos pizzas napolitaines au feu de bois arrivent bientôt chez vous, le soir. Encore un peu de patience&nbsp;!</p>
-      <button type="button" class="pl-ok">J'ai hâte&nbsp;🔥</button>
     </div>
   </div>
   <style>
-    #popup-livraison{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,84,96,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s ease}
+    /* Encart non bloquant : il ne recouvre ni le menu ni le formulaire de réservation */
+    #popup-livraison{position:fixed;right:clamp(1rem,4vw,2rem);bottom:104px;z-index:75;width:min(340px,calc(100vw - 32px));opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease}
     #popup-livraison[hidden]{display:none}
-    #popup-livraison.pl-on{opacity:1}
-    #popup-livraison .pl-carte{position:relative;background:#f4ecd9;color:#0f5460;max-width:420px;width:100%;border-radius:22px;padding:30px 28px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);border:3px solid #0f5460;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 40px);overflow-y:auto}
-    #popup-livraison.pl-on .pl-carte{transform:none}
-    #popup-livraison .pl-picto{width:104px;height:auto;margin:4px auto 14px;display:block;animation:pl-roule 2.4s ease-in-out infinite}
-    @keyframes pl-roule{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
-    #popup-livraison .pl-sur{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;opacity:.75}
-    #popup-livraison h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.75rem;line-height:1.15;margin:0 0 12px}
-    #popup-livraison .pl-txt{font-family:'Inter',sans-serif;font-size:.95rem;line-height:1.55;margin:0 0 20px;color:#24434a}
-    #popup-livraison .pl-ok{font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;background:#0f5460;color:#f4ecd9;border:0;border-radius:999px;padding:12px 28px;cursor:pointer}
-    #popup-livraison .pl-ok:hover{background:#0b424b}
-    #popup-livraison .pl-fermer{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.8rem;line-height:1;color:#0f5460;cursor:pointer;opacity:.6}
-    #popup-livraison .pl-fermer:hover{opacity:1}
-    @media (max-height:560px){#popup-livraison .pl-carte{padding:18px 20px}#popup-livraison h2{font-size:1.35rem;margin-bottom:8px}#popup-livraison .pl-txt{font-size:.88rem;margin-bottom:12px}}
-    @media (prefers-reduced-motion:reduce){#popup-livraison .pl-picto{animation:none}}
+    #popup-livraison.pl-on{opacity:1;transform:none}
+    #popup-livraison .pl-carte{position:relative;display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:center;background:#f4ecd9;color:#0f5460;border-radius:18px;padding:16px 40px 16px 16px;box-shadow:0 18px 40px rgba(0,0,0,.28);border:2px solid #0f5460}
+    #popup-livraison .pl-picto{width:64px;height:auto;grid-row:1 / span 2}
+    #popup-livraison .pl-sur{font-family:'Inter',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;opacity:.75}
+    #popup-livraison h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem;line-height:1.2;margin:0}
+    #popup-livraison .pl-fermer{position:absolute;top:0;right:0;width:44px;height:44px;background:none;border:0;font-size:1.6rem;line-height:1;color:#0f5460;cursor:pointer}
+    @media (max-width:900px){#popup-livraison{right:16px;bottom:88px}}
   </style>
   <script>
   (function(){
     var K="qentina-popup-livraison-v1";
     try{ if(localStorage.getItem(K)) return; }catch(e){}
     var el=document.getElementById("popup-livraison"); if(!el) return;
-    function fermer(){ el.classList.remove("pl-on"); setTimeout(function(){el.hidden=true;},350);
-      try{localStorage.setItem(K,"1");}catch(e){} document.removeEventListener("keydown",esc); }
-    function esc(e){ if(e.key==="Escape") fermer(); }
+    var contact=document.getElementById("contact");
+    var ferme=false, surContact=false;
+    // Affiché seulement si rien d'autre ne réclame l'attention : ni bandeau
+    // cookies, ni boutons de l'accueil, ni formulaire de réservation à l'écran.
+    function maj(){
+      if(ferme) return;
+      var libre=!surContact && window.scrollY>window.innerHeight*0.7 && !document.querySelector(".cookie-banner");
+      if(libre && el.hidden){ el.hidden=false; el.offsetWidth; el.classList.add("pl-on"); }
+      else if(!libre && !el.hidden){ el.classList.remove("pl-on"); el.hidden=true; }
+    }
+    el.querySelector(".pl-fermer").onclick=function(){
+      ferme=true; el.classList.remove("pl-on"); setTimeout(function(){el.hidden=true;},350);
+      try{localStorage.setItem(K,"1");}catch(e){}
+    };
     setTimeout(function(){
-      el.hidden=false; requestAnimationFrame(function(){el.classList.add("pl-on");});
-      document.addEventListener("keydown",esc);
+      if(contact && "IntersectionObserver" in window){
+        new IntersectionObserver(function(en){ surContact=en[en.length-1].isIntersecting; maj(); }).observe(contact);
+      }
+      window.addEventListener("scroll",maj,{passive:true});
+      new MutationObserver(maj).observe(document.body,{childList:true});
+      maj();
     },1500);
-    el.querySelector(".pl-fermer").onclick=fermer;
-    el.querySelector(".pl-ok").onclick=fermer;
-    el.addEventListener("click",function(e){ if(e.target===el) fermer(); });
   })();
   </script>
   <!-- ═══ FIN POP-UP TEMPORAIRE ═══ -->

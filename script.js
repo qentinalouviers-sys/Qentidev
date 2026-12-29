@@ -189,10 +189,21 @@
 
   /* Navigation : fond au défilement */
   var nav = document.getElementById("nav");
+  // Le bandeau « soir uniquement » défile avec la page : le menu se place juste
+  // dessous, puis remonte en haut de l'écran une fois le bandeau passé.
+  var eveningBar = document.getElementById("bandeau-soir");
   function onScroll() {
     nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (!eveningBar) return;
+    var notice = document.querySelector(".notice");
+    var top = Math.max(notice ? notice.offsetHeight : 0, eveningBar.getBoundingClientRect().bottom);
+    nav.style.top = top + "px";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  if (eveningBar) {
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("load", onScroll);
+  }
   onScroll();
 
   /* Menu mobile */
@@ -593,7 +604,6 @@
           return;
         }
 
-        var day = new Date(dateStr + "T00:00:00").getDay();
         if (!svc.length) {
           var closed = new Option("Fermé ce jour-là", "");
           closed.disabled = true; closed.selected = true;
@@ -665,9 +675,10 @@
           hideCall();
         } else {
           setNote(
-            day === 6
-              ? "Le samedi, nous servons uniquement le soir · 19h00–23h00 (fermé le samedi midi)."
-              : "Midi 12h00–14h30 (mardi → vendredi) · Soir 19h00–22h30, jusqu'à 23h ven.&nbsp;&amp;&nbsp;sam.",
+            // Déduit de SERVICES : le texte suit toujours les horaires réels.
+            "Ce jour-là, nous servons " + svc.map(function (win) {
+              return "le " + serviceLabel(win).toLowerCase() + " · " + fmtMin(win[0]) + "–" + fmtMin(win[1]);
+            }).join(" et ") + ".",
             false
           );
           hideCall();
