@@ -10,8 +10,8 @@
      l'envoi en découlent tous.
 
      SERVICES : jour (0=dim … 6=sam) → plages en minutes depuis minuit.
-       Midi 12h00–14h30 (mardi → vendredi), soir 19h00–22h30
-       (23h00 ven. & sam.). Pas de service le samedi midi.
+       Midi 12h00–14h30 et soir 19h00–22h30 (23h00 ven. & sam.),
+       du mardi au samedi.
 
      CLOSURES : fermetures exceptionnelles, "to" inclus. Elles
        disparaissent d'elles-mêmes une fois la date passée.
@@ -23,12 +23,11 @@
          garder que ce service-là ouvert
      ============================================================ */
   var SERVICES = {
-    // Temporairement soir uniquement (Justine indisponible — recrutement en cours)
-    2: [[1140, 1350]],
-    3: [[1140, 1350]],
-    4: [[1140, 1350]],
-    5: [[1140, 1380]],
-    6: [[1140, 1380]]
+    2: [[720, 870], [1140, 1350]],
+    3: [[720, 870], [1140, 1350]],
+    4: [[720, 870], [1140, 1350]],
+    5: [[720, 870], [1140, 1380]],
+    6: [[720, 870], [1140, 1380]]
   };
   var LAST_ARRIVAL = 30; // dernière arrivée 30 min avant la fermeture du service
   var CUTOFF = 120;      // réservation en ligne close 2 h avant le DÉBUT du service
@@ -49,8 +48,8 @@
   function isoDay(d) { return d.getFullYear() + "-" + padNum(d.getMonth() + 1) + "-" + padNum(d.getDate()); }
   function fmtMin(min) { return padNum(Math.floor(min / 60)) + "h" + padNum(min % 60); }
 
-  // Le libellé vient de l'heure du service, pas de sa position : le samedi
-  // n'a qu'un seul service et c'est celui du soir.
+  // Le libellé vient de l'heure du service, pas de sa position : un jour peut
+  // n'avoir qu'un seul service.
   function serviceLabel(win) { return win[0] < 900 ? "Midi" : "Soir"; }
 
   // Le motif est facultatif : sans lui, on reste sur « fermeture exceptionnelle ».
@@ -189,21 +188,10 @@
 
   /* Navigation : fond au défilement */
   var nav = document.getElementById("nav");
-  // Le bandeau « soir uniquement » défile avec la page : le menu se place juste
-  // dessous, puis remonte en haut de l'écran une fois le bandeau passé.
-  var eveningBar = document.getElementById("bandeau-soir");
   function onScroll() {
     nav.classList.toggle("is-scrolled", window.scrollY > 24);
-    if (!eveningBar) return;
-    var notice = document.querySelector(".notice");
-    var top = Math.max(notice ? notice.offsetHeight : 0, eveningBar.getBoundingClientRect().bottom);
-    nav.style.top = top + "px";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  if (eveningBar) {
-    window.addEventListener("resize", onScroll, { passive: true });
-    window.addEventListener("load", onScroll);
-  }
   onScroll();
 
   /* Menu mobile */
@@ -523,9 +511,8 @@
       if (!parts) return "";
       var m = parseInt(parts[1], 10) * 60 + parseInt(parts[2], 10);
 
-      // L'heure doit tomber dans un service réellement assuré ce jour-là —
-      // quelle que soit la date (le samedi midi n'existe pas, même dans trois
-      // semaines), fermetures exceptionnelles comprises.
+      // L'heure doit tomber dans un service réellement assuré ce jour-là,
+      // quelle que soit la date, fermetures exceptionnelles comprises.
       var win = null;
       for (var i = 0; i < open.length; i++) {
         if (m >= open[i][0] && m <= open[i][1]) { win = open[i]; break; }

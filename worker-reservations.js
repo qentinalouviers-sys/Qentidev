@@ -36,7 +36,7 @@ const SERVICES = {
   3: [[720, 870], [1140, 1350]],
   4: [[720, 870], [1140, 1350]],
   5: [[720, 870], [1140, 1380]],
-  6: [[1140, 1380]],
+  6: [[720, 870], [1140, 1380]],
 };
 const CUTOFF = 120;        // le récap part 2 h avant le début du service
 const CLOSURES = [
